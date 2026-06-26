@@ -17,30 +17,14 @@ jobs:
       - name: Build Release
         run: cmake --build build --config Release --target WARYA_VST3 WARYA_Standalone -j 4
 
-      - name: Collect artifacts
-        shell: pwsh
-        run: |
-          New-Item -ItemType Directory -Force -Path artifacts/VST3
-          New-Item -ItemType Directory -Force -Path artifacts/Standalone
-          Get-ChildItem -Recurse -Path build -Filter "WARYA.vst3" | ForEach-Object {
-            if (Test-Path $_.FullName -PathType Container) {
-              Copy-Item -Recurse -Force $_.FullName "artifacts/VST3/"
-            } else {
-              Copy-Item -Force $_.FullName "artifacts/VST3/"
-            }
-          }
-          Get-ChildItem -Recurse -Path build -Filter "WARYA.exe" | ForEach-Object {
-            Copy-Item -Force $_.FullName "artifacts/Standalone/"
-          }
-
       - name: Upload VST3
         uses: actions/upload-artifact@v4
         with:
           name: WARYA-VST3-Windows
-          path: artifacts/VST3
+          path: build/WARYA_artefacts/Release/VST3/
 
       - name: Upload Standalone
         uses: actions/upload-artifact@v4
         with:
           name: WARYA-Standalone-Windows
-          path: artifacts/Standalone
+          path: build/WARYA_artefacts/Release/Standalone/WARYA.exe
